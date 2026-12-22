@@ -1,71 +1,60 @@
-import { Container, Form, Button } from "react-bootstrap";
+import { useState } from "react";
+import { Container, Form } from "react-bootstrap";
+
 const Contact = () => {
+  const [status, setStatus] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.append("access_key", "YOUR_ACCESS_KEY");
+    setStatus("Sending...");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: data,
+      });
+      const result = await res.json();
+      if (!result.success) throw new Error(result.message);
+      setStatus("Message sent. Thank you!");
+      form.reset();
+    } catch {
+      setStatus("Could not send. Please try again.");
+    }
+  };
+
   return (
-    <>
-      <Container data-aos="zoom-in">
-        <div className="row mt-lg-5 mt-3">
-          <div className="col-lg-6 col-12">
-            <Form>
-              <Form.Group controlId="validationCustom01">
-                <Form.Control
-                  required
-                  type="text"
-                  placeholder="input your username"
-                  className="py-2"
-                />
-              </Form.Group>
+    <Container data-aos="fade-up">
+      <h2 className="timeline-title mb-4">Contact Me</h2>
 
-              <Form.Group controlId="validationCustom02">
-                <Form.Control
-                  required
-                  type="email"
-                  placeholder="input your email"
-                  className="mt-4 py-2"
-                />
-              </Form.Group>
-
-              <Form.Group controlId="validationCustom03">
-                <Form.Control
-                  required
-                  type="password"
-                  placeholder="input your password"
-                  className="mt-4 py-2"
-                />
-              </Form.Group>
-
-              <Form.Group controlId="validationCustom04">
-                <Form.Control
-                  as="textarea"
-                  rows={2}
-                  placeholder="Enter your message here"
-                  className="mt-4 py-2"
-                  required
-                />
-              </Form.Group>
-              <Form.Group className="mt-4">
-                <Button
-                  variant="success"
-                  type="submit"
-                  className="w-100 py-2 bg-transparent border-0"
-                >
-                  Send Message
-                </Button>
-              </Form.Group>
-            </Form>
-          </div>
-          <div className="col-lg-6 map-responsive mt-3 mt-lg-0">
-            <iframe
-              title="google-map-contact"
-              src="https://www.google.com/maps/embed?pb=..."
-              allowFullScreen=""
-              height="150"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
+      <div className="row g-4">
+        <div className="col-12 col-lg-6">
+          <Form className="contact-form" onSubmit={handleSubmit}>
+            <Form.Control name="name" placeholder="Your name" required />
+            <Form.Control name="email" type="email" placeholder="Your email" required />
+            <Form.Control name="message" as="textarea" rows={4} placeholder="Your message" required />
+            <button type="submit" className="contact-btn" disabled={status === "Sending..."}>
+              Send Message
+            </button>
+            <p className="text-white mb-0" role="status">{status}</p>
+          </Form>
         </div>
-      </Container>
-    </>
+
+        <div className="col-12 col-lg-6">
+          <iframe
+            title="google-map-contact"
+            className="contact-map"
+            src="https://www.google.com/maps/embed?pb=..." // keep your full link
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </div>
+    </Container>
   );
 };
+
 export default Contact;

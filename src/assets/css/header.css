@@ -164,3 +164,7 @@ a:hover {
   box-shadow: none !important;
   border: none !important;
 }
+
+.main-content {
+  padding-top: 8rem; /* navbar height + the gap you want */
+}

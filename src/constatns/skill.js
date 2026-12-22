@@ -93,43 +93,43 @@ const skill = [
 const skillCard = [
   {
     title: "HTML",
-    images:
-      "https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg",
+    description: "Structuring web pages with clean, semantic markup.",
+    images: "https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg",
   },
   {
     title: "CSS",
-    images:
-      "https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg",
+    description: "Styling responsive layouts with Flexbox, Grid and animations.",
+    images: "https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg",
   },
   {
     title: "Bootstrap",
-    images:
-      "https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-original.svg",
+    description: "Building mobile-friendly interfaces quickly with its grid and components.",
+    images: "https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-original.svg",
   },
   {
     title: "JavaScript",
-    images:
-      "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+    description: "Adding interactivity, handling events and fetching data from APIs.",
+    images: "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
   },
   {
     title: "React",
-    images:
-      "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+    description: "Creating reusable components and managing state with hooks.",
+    images: "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
   },
   {
     title: "PHP",
-    images:
-      "https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg",
+    description: "Writing server-side logic for dynamic web applications.",
+    images: "https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg",
   },
   {
     title: "Laravel",
-    images:
-      "https://raw.githubusercontent.com/devicons/devicon/master/icons/laravel/laravel-original.svg",
+    description: "Developing full-stack apps with MVC, routing and Eloquent ORM.",
+    images: "https://raw.githubusercontent.com/devicons/devicon/master/icons/laravel/laravel-original.svg",
   },
   {
     title: "MySQL",
+    description: "Designing relational databases and writing SQL queries.",
     images: "https://www.vectorlogo.zone/logos/mysql/mysql-icon.svg",
   },
 ];
-
 export { skill, skillCard };

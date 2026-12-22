@@ -16,7 +16,7 @@ const Header = () => {
       expand="lg"
       expanded={expanded} // control expanded
       onToggle={(value) => setExpanded(value)}
-      className="fixed-top bg-dark navbar-dark"
+      className="fixed-top bg-dark navbar-dark margin-bottom"
       id="navbar"
     >
       <Container className="justify-content-lg-between d-flex d-lg-flex">

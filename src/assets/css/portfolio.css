@@ -1,0 +1,103 @@
+.project-card {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  padding: 0.75rem;
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 16px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+/* light running from top to bottom, automatically */
+.project-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(0, 255, 255, 0.35),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    top: -40%;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+.project-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.project-image img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.project-card:hover img {
+  transform: scale(1.1);
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: cyan;
+  background: rgba(0, 0, 0, 0.6);
+  transition: opacity 0.3s;
+}
+
+/* hide until hover, only on devices with a mouse */
+@media (hover: hover) {
+  .project-overlay {
+    opacity: 0;
+  }
+
+  .project-card:hover .project-overlay {
+    opacity: 1;
+  }
+}
+
+.project-btn {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.4rem 1rem;
+  color: cyan;
+  text-decoration: none;
+  border: 1px solid cyan;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+
+a.project-btn:hover {
+  background: cyan;
+  color: black;
+}
+
+.project-btn.disabled {
+  color: #888;
+  border-color: #555;
+}

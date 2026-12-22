@@ -4,6 +4,7 @@ import { experiences } from "../../constatns/experience";
 export default function Experience() {
   return (
     <section className="mt-5" data-aos="zoom-in">
+      <h2 className="timeline-title mb-4">Work Experices</h2>
       <div className="timeline row">
         {experiences.map((exp, index) => (
           <div className="timeline-item" key={index}>

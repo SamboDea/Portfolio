@@ -7,9 +7,6 @@ import Footer from "./components/app-route/Footer";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
-import Skill from "./components/skill/Skill";
-import { skill } from "./constatns/skill";
-import ThunderVideoController from "./widget/ThunderVideoController";
 
 function App() {
   const [drops, setDrops] = useState([]);
@@ -33,8 +30,9 @@ function App() {
 
   return (
     <>
-      <Skill skill={skill} />
       <Header />
+      <main className="main-content"></main>
+      {/* <Skill skill={skill} /> */}
       <div className="rain-container">
         {drops.map((drop) => (
           <span
@@ -48,7 +46,7 @@ function App() {
           />
         ))}
       </div>
-      <ThunderVideoController />
+      {/* <ThunderVideoController /> */}
       <Outlet />
       <Footer />
     </>

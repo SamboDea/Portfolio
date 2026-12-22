@@ -1,10 +1,10 @@
 import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import HomePage from "../home/HomePage";
-import About from "../about/SubAbout";
+import About from "../about/About";
 import App from "../../App";
-import Portfolio from "../portfolio/SubPortfolio";
-import Contact from "../Contact/SubContact";
+import Portfolio from "../portfolio/Portfolio";
+import Contact from "../Contact/Contact";
 function AppLayout() {
   return (
     <div className="App">

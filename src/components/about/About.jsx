@@ -1,96 +1,11 @@
-import { Stepper, Step, StepLabel } from "@mui/material";
-import { styled } from "@mui/material/styles";
-import SchoolIcon from "@mui/icons-material/School";
 import Profile from "../../assets/images/profile.jpg";
-import StepConnector, {
-  stepConnectorClasses,
-} from "@mui/material/StepConnector";
 import { Container } from "react-bootstrap";
 import SkillCard from "../skill/SkillCard";
 import Experience from "../experience/Experience";
+import Education from "../education/education";
+import Skill from "../skill/Skill";
+import { skill } from "../../constatns/skill";
 const About = () => {
-  const ColorlibStepIconRoot = styled("div")(({ theme }) => ({
-    backgroundColor: "#ccc",
-    zIndex: 1,
-    color: "#fff",
-    width: 50,
-    height: 50,
-    display: "flex",
-    borderRadius: "50%",
-    justifyContent: "center",
-    alignItems: "center",
-    ...theme.applyStyles("dark", {
-      backgroundColor: theme.palette.grey[700],
-    }),
-    variants: [
-      {
-        props: ({ ownerState }) => ownerState.active,
-        style: {
-          backgroundImage:
-            "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
-          boxShadow: "0 4px 10px 0 rgba(0,0,0,.25)",
-        },
-      },
-      {
-        props: ({ ownerState }) => ownerState.completed,
-        style: {
-          backgroundImage:
-            "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
-        },
-      },
-    ],
-  }));
-  function ColorlibStepIcon(props) {
-    const { active, completed, className } = props;
-
-    const icons = {
-      1: <SchoolIcon />,
-      2: <SchoolIcon />,
-      3: <SchoolIcon />,
-      4: <SchoolIcon />,
-    };
-
-    return (
-      <ColorlibStepIconRoot
-        ownerState={{ completed, active }}
-        className={className}
-      >
-        {icons[String(props.icon)]}
-      </ColorlibStepIconRoot>
-    );
-  }
-  const steps = [
-    "Primary School",
-    "Secondary School",
-    "High School",
-    "University",
-  ];
-  const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
-    [`&.${stepConnectorClasses.alternativeLabel}`]: {
-      top: 22,
-    },
-    [`&.${stepConnectorClasses.active}`]: {
-      [`& .${stepConnectorClasses.line}`]: {
-        backgroundImage:
-          "linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)",
-      },
-    },
-    [`&.${stepConnectorClasses.completed}`]: {
-      [`& .${stepConnectorClasses.line}`]: {
-        backgroundImage:
-          "linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)",
-      },
-    },
-    [`& .${stepConnectorClasses.line}`]: {
-      height: 3,
-      border: 0,
-      backgroundColor: "#eaeaf0",
-      borderRadius: 1,
-      ...theme.applyStyles("white", {
-        backgroundColor: theme.palette.grey[800],
-      }),
-    },
-  }));
   return (
     <>
       <Container className="mt-1 text-white" data-aos="zoom-in">
@@ -133,22 +48,17 @@ const About = () => {
           </div>
         </div>
       </Container>
+      <Skill skill={skill} />
       <Container>
-        <Experience />
+        <div className="row g-4">
+          <div className="col-12 col-lg-6">
+            <Experience />
+          </div>
+          <div className="col-12 col-lg-6">
+            <Education />
+          </div>
+        </div>
       </Container>
-      <Stepper
-        className="mt-lg-3 mt-3 text-white"
-        alternativeLabel
-        activeStep={4}
-        connector={<ColorlibConnector />}
-        data-aos="zoom-in"
-      >
-        {steps.map((label, index) => (
-          <Step key={index}>
-            <StepLabel StepIconComponent={ColorlibStepIcon}>{label}</StepLabel>
-          </Step>
-        ))}
-      </Stepper>
       <Container>
         <SkillCard />
       </Container>

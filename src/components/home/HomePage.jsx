@@ -1,12 +1,10 @@
-import ComName from "../../widget/ComName";
 import About from "../about/About";
-import Portfolio from "../portfolio/portfolio";
+import Portfolio from "../portfolio/Portfolio";
 import Contact from "../Contact/Contact";
 
 function HomePage() {
   return (
-    <div>
-      <ComName name={" I'M DEA SAMBO JUNIOR WEB DEVELOPER "} />
+    <div className="mb-5">
       <About />
       <Portfolio />
       <Contact />
