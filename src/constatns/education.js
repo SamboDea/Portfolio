@@ -133,7 +133,7 @@ export const educationData = [
     endDate: "2023",
     years: [
       {
-        name: "ថ្នាក់ទី ១០",
+        name: "ថ្នាក់ទី ១២​ (វិទ្យាសាស្ត្រសង្គម)",
         subjects: [
           "ភាសាខ្មែរ",
           "គណិតវិទ្យា",
@@ -167,7 +167,7 @@ export const educationData = [
         ],
       },
       {
-        name: "ថ្នាក់ទី ១២​ (វិទ្យាសាស្ត្រសង្គម)",
+        name: "ថ្នាក់ទី ១០",
         subjects: [
           "ភាសាខ្មែរ",
           "គណិតវិទ្យា",
@@ -192,7 +192,7 @@ export const educationData = [
     endDate: "2021",
     years: [
       {
-        name: "ថ្នាក់ទី ៧",
+        name: "ថ្នាក់ទី ៩",
         subjects: [
           "ភាសាខ្មែរ",
           "គណិតវិទ្យា",
@@ -226,7 +226,7 @@ export const educationData = [
         ],
       },
       {
-        name: "ថ្នាក់ទី ៩",
+        name: "ថ្នាក់ទី ៧",
         subjects: [
           "ភាសាខ្មែរ",
           "គណិតវិទ្យា",
